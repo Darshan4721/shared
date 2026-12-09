@@ -16,7 +16,7 @@ const releases = [
     name: "SHARE for Windows",
     detail: "Windows 10 or newer · x64",
     version: "0.4.0",
-    size: "3.03 MB",
+    size: "3.09 MB",
     href: "/releases/SHARE-Windows-0.4.0.exe",
     filename: "SHARE-Windows-0.4.0.exe",
     icon: "/windows.svg",
