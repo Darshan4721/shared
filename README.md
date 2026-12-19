@@ -5,16 +5,16 @@
   <p>No cloud. No account. No internet required. TLS 1.3 pinned with SHA-256 verification and durable resume.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/Android-0.13.0_(API_29--37%2B)-0965E9?style=flat-square" alt="Android 0.13.0" />
-    <img src="https://img.shields.io/badge/Windows-0.6.0_(x64)-0965E9?style=flat-square" alt="Windows 0.6.0" />
+    <img src="https://img.shields.io/badge/Android-0.14.0_(API_29--37%2B)-0965E9?style=flat-square" alt="Android 0.14.0" />
+    <img src="https://img.shields.io/badge/Windows-0.7.0_(x64)-0965E9?style=flat-square" alt="Windows 0.7.0" />
     <img src="https://img.shields.io/badge/Transport-TLS_1.3_Pinned-16A34A?style=flat-square" alt="TLS 1.3 Pinned" />
     <img src="https://img.shields.io/badge/Integrity-SHA--256-16A34A?style=flat-square" alt="SHA-256" />
   </p>
 
   <p>
-    <a href="public/releases/SHARE-Android-0.13.0.apk"><strong>Download Android APK (218 KB)</strong></a>
+    <a href="public/releases/SHARE-Android-0.14.0.apk"><strong>Download Android APK (218 KB)</strong></a>
     &nbsp;·&nbsp;
-    <a href="public/releases/SHARE-Windows-0.6.0.exe"><strong>Download Windows EXE (3.27 MB)</strong></a>
+    <a href="public/releases/SHARE-Windows-0.7.0.exe"><strong>Download Windows EXE (3.33 MB)</strong></a>
   </p>
 </div>
 
@@ -26,20 +26,20 @@ Direct downloads work directly from this repository even when web hosting is pau
 
 | Platform | Version | Requirement | Size | Download | SHA-256 |
 | --- | --- | --- | ---: | --- | --- |
-| **Android** | `0.13.0` (code `14`) | Android 10+ (API 29+) | `217,802 bytes` (218 KB) | [`SHARE-Android-0.13.0.apk`](public/releases/SHARE-Android-0.13.0.apk) | `ce1dfb8ab77c8f18b3b279bb2279dbefcfe89d0f7966a604c8b9d62499508404` |
-| **Windows** | `0.6.0` (x64) | Windows 10 / 11 x64 | `3,267,072 bytes` (3.27 MB) | [`SHARE-Windows-0.6.0.exe`](public/releases/SHARE-Windows-0.6.0.exe) | `4bd3f8bccd1a079e9879c5a8a597912f472ab6bf788d74098cf1caaf994b5577` |
+| **Android** | `0.14.0` (code `15`) | Android 10+ (API 29+) | `217,795 bytes` (218 KB) | [`SHARE-Android-0.14.0.apk`](public/releases/SHARE-Android-0.14.0.apk) | `612a7f1064c149d89c1f7df3b127768e2fb6253a5634d108e9db70d9400b41b9` |
+| **Windows** | `0.7.0` (x64) | Windows 10 / 11 x64 | `3,329,536 bytes` (3.33 MB) | [`SHARE-Windows-0.7.0.exe`](public/releases/SHARE-Windows-0.7.0.exe) | `b2b62d0e050785275fa7f505fb112b8bc5181c11addc5b5711180e42d779d827` |
 
 Verify downloads locally:
 
 ```powershell
 # Windows PowerShell
-Get-FileHash -Algorithm SHA256 .\SHARE-Windows-0.6.0.exe
-Get-FileHash -Algorithm SHA256 .\SHARE-Android-0.13.0.apk
+Get-FileHash -Algorithm SHA256 .\SHARE-Windows-0.7.0.exe
+Get-FileHash -Algorithm SHA256 .\SHARE-Android-0.14.0.apk
 ```
 
 ```bash
 # Linux / macOS / Git Bash
-sha256sum SHARE-Android-0.13.0.apk SHARE-Windows-0.6.0.exe
+sha256sum SHARE-Android-0.14.0.apk SHARE-Windows-0.7.0.exe
 ```
 
 ---
@@ -72,25 +72,25 @@ flowchart LR
 | **Universal Android Hosting** | Public APIs only across Android 10 through 17+ (API 29-37+): prefers `LocalOnlyHotspot` for Windows peers (`api == 0`), verifies actual negotiated bands via `SoftApConfiguration.getChannels()` on API 31-35, and uses `SoftApConfiguration.Builder` on API 36+. |
 | **Security by Default** | TLS 1.3 with out-of-band certificate pinning, 6-digit SAS confirmation on first contact, DPAPI / Android Keystore protected trust state, and streaming SHA-256 verification. |
 | **Resilient Transfer Engine** | Java (Android) and Rust (Windows) interoperable wire protocol (`SHR1`), `1 MiB` frames, `16 MiB` window, `PAIRED_SMALL_BATCH` for small-file bursts, durable byte checkpoints, and fast `32 MiB` link qualification probes. |
-| **Small Footprint** | Android APK is `218 KB` (under the `30 MB` budget). Windows x64 executable is `3.27 MB` (fat LTO, stripped, under the `15 MB` budget). |
+| **Small Footprint** | Android APK is `218 KB` (under the `30 MB` budget). Windows x64 executable is `3.33 MB` (fat LTO, stripped, under the `15 MB` budget). |
 
 ---
 
 ## Verified Host-Loopback Benchmarks
 
-Measured on Windows host loopback with `tests/interop/run.py --full` (Android `0.13.0` / Windows `0.6.0` engine parity):
+Measured on Windows host loopback with `tests/interop/run.py --full` (Android `0.14.0` / Windows `0.7.0` engine parity):
 
 | Direction | 1 GiB Incompressible Verified | 1,000-File Small Batch | Status |
 | --- | ---: | ---: | --- |
-| Rust to Java | `336.23 MB/s` | `34.73 MB/s` | Pass (SHA-256 + resume + wrong-pin rejected) |
-| Java to Rust | `250.40 MB/s` | `49.64 MB/s` | Pass (SHA-256 + resume) |
-| Rust to Rust (IPv4) | `290.79 MB/s` | `55.00 MB/s` | Pass (SHA-256 + resume + wrong-pin rejected) |
-| Rust to Rust (IPv6) | `284.30 MB/s` | - | Pass (SHA-256 + resume + wrong-pin rejected) |
+| Rust to Java | `356.43 MB/s` | `44.73 MB/s` | Pass (SHA-256 + resume + wrong-pin rejected) |
+| Java to Rust | `271.18 MB/s` | `57.26 MB/s` | Pass (SHA-256 + resume) |
+| Rust to Rust (IPv4) | `372.95 MB/s` | `71.10 MB/s` | Pass (SHA-256 + resume + wrong-pin rejected) |
+| Rust to Rust (IPv6) | `368.72 MB/s` | - | Pass (SHA-256 + resume + wrong-pin rejected) |
 
 > **Note:** The table above records **host loopback diagnostics** (not over-the-air Wi-Fi speeds). Physical phone-to-phone and phone-to-PC throughput depends on Wi-Fi band, channel width (80 MHz vs 160 MHz), signal strength, and flash storage speed.
 
 Automated verification executed for this release:
-- `cargo test --release --locked`: **15/15 passed** (includes `share4:` API 0/29/31/35/36/37/38 parsing, AD `0x21` BLE parser, 6-byte `RadioCapabilities` + HMAC, unreachable LAN recovery trigger, WPA3/WPA2 XML profile escaping, and crash-recovery marker tests).
+- `cargo test --release --locked`: **18/18 passed** (0 warnings; includes LAN+BLE real-name peer merging, 5 GHz LAN anti-downgrade guard, explicit band radio label formatting, `share4:` API 0/29/31/35/36/37/38 parsing, AD `0x21` BLE parser, 6-byte `RadioCapabilities` + HMAC, unreachable LAN recovery trigger, WPA3/WPA2 XML profile escaping, and crash-recovery marker tests).
 - `./tools/test-engine.sh`: **Passed** (`DirectRequestTest` including API 29-38+ round-trip + full `Loopback` regression suite).
 - `python tests/interop/run.py --full`: **All passed** (IPv4/IPv6 1 GiB, 24-file batch, LZ4, durable resume, pin rejection, and 6 x 1,000-file stress tests).
 
