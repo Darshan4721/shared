@@ -5,16 +5,18 @@
   <p>No cloud. No account. No internet required. TLS 1.3 pinned with SHA-256 verification and durable resume.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/Android-0.15.0_(API_29--37%2B)-0965E9?style=flat-square" alt="Android 0.15.0" />
-    <img src="https://img.shields.io/badge/Windows-0.8.0_(x64)-0965E9?style=flat-square" alt="Windows 0.8.0" />
+    <img src="https://img.shields.io/badge/Android-1.0.0_(API_29--37%2B)-0965E9?style=flat-square" alt="Android 1.0.0" />
+    <img src="https://img.shields.io/badge/Windows-1.0.0_(x64)-0965E9?style=flat-square" alt="Windows 1.0.0" />
     <img src="https://img.shields.io/badge/Transport-TLS_1.3_Pinned-16A34A?style=flat-square" alt="TLS 1.3 Pinned" />
     <img src="https://img.shields.io/badge/Integrity-SHA--256-16A34A?style=flat-square" alt="SHA-256" />
   </p>
 
   <p>
-    <a href="public/releases/SHARE-Android-0.15.0.apk"><strong>Download Android APK (218 KB)</strong></a>
+    <a href="public/releases/SHARE-Android-1.0.0.apk"><strong>Download Android APK (218 KB)</strong></a>
     &nbsp;·&nbsp;
-    <a href="public/releases/SHARE-Windows-0.8.0.exe"><strong>Download Windows EXE (3.39 MB)</strong></a>
+    <a href="public/releases/SHARE-Windows-1.0.0.exe"><strong>Download Windows EXE (3.39 MB)</strong></a>
+    &nbsp;·&nbsp;
+    <a href="ROADMAP.md"><strong>Roadmap (v1 → v3)</strong></a>
   </p>
 </div>
 
@@ -26,20 +28,22 @@ Direct downloads work directly from this repository even when web hosting is pau
 
 | Platform | Version | Requirement | Size | Download | SHA-256 |
 | --- | --- | --- | ---: | --- | --- |
-| **Android** | `0.15.0` (code `16`) | Android 10+ (API 29+) | `217,795 bytes` (218 KB) | [`SHARE-Android-0.15.0.apk`](public/releases/SHARE-Android-0.15.0.apk) | `6c443c6fb01a02b5a0c2171d3b8a118058e5efd05b29da240db05e1ad072176a` |
-| **Windows** | `0.8.0` (x64) | Windows 10 / 11 x64 | `3,386,880 bytes` (3.39 MB) | [`SHARE-Windows-0.8.0.exe`](public/releases/SHARE-Windows-0.8.0.exe) | `b6dbf9a9d065b0c0a0f4674182e58f3ce3733f41693ec5b8e4c7e22d20f29459` |
+| **Android** | `1.0.0` (code `17`) | Android 10+ (API 29+) | `217,795 bytes` (218 KB) | [`SHARE-Android-1.0.0.apk`](public/releases/SHARE-Android-1.0.0.apk) | `ee08616b8b9cbe79d2907befc906cc921bf2929241523a330e637ad0dd230d2f` |
+| **Windows** | `1.0.0` (x64) | Windows 10 / 11 x64 | `3,386,880 bytes` (3.39 MB) | [`SHARE-Windows-1.0.0.exe`](public/releases/SHARE-Windows-1.0.0.exe) | `5ccc9716493114897ae56dc9d7ff29f9d62578774775a84b8978a2442391a289` |
+
+> Only the latest release is kept in `public/releases/` and local `releases/`. Previous builds remain accessible via Git commit history.
 
 Verify downloads locally:
 
 ```powershell
 # Windows PowerShell
-Get-FileHash -Algorithm SHA256 .\SHARE-Windows-0.8.0.exe
-Get-FileHash -Algorithm SHA256 .\SHARE-Android-0.15.0.apk
+Get-FileHash -Algorithm SHA256 .\SHARE-Windows-1.0.0.exe
+Get-FileHash -Algorithm SHA256 .\SHARE-Android-1.0.0.apk
 ```
 
 ```bash
 # Linux / macOS / Git Bash
-sha256sum SHARE-Android-0.15.0.apk SHARE-Windows-0.8.0.exe
+sha256sum SHARE-Android-1.0.0.apk SHARE-Windows-1.0.0.exe
 ```
 
 ---
@@ -69,7 +73,7 @@ flowchart LR
 | **Dual Discovery** | Simultaneous BLE GATT (`70b9bcab-c947-4878-8a38-abe3e592413c`, active scan, AD type `0x21`) and LAN UDP multicast (`239.255.83.49:45317`, `SHR2D`/`SHR2Q`/`SHR2R`). Peers are merged and deduplicated in one Radar list. |
 | **Zero-Touch Auto-Recovery** | Unreachable LAN routes (subnet mismatch or AP client isolation) silently fall back to BLE `DirectRequest` (`compatible=0` for 5 GHz first, retrying `compatible=1` if needed). |
 | **No Admin / UAC Required** | Windows joins temporary phone hotspots via Win32 `WlanSetProfile(WLAN_PROFILE_USER)` with `connectionMode=manual`, WPA3-to-WPA2 driver fallback, and crash-safe `TempWifiGuard` rollback via `temp-wifi.txt`. |
-| **Universal Android Hosting** | Public APIs only across Android 10 through 17+ (API 29-37+): prefers `LocalOnlyHotspot` for Windows peers (`api == 0`), verifies actual negotiated bands via `SoftApConfiguration.getChannels()` on API 31-35, and uses `SoftApConfiguration.Builder` on API 36+. |
+| **Universal Android Hosting** | Public APIs only across Android 10 through 17+ (API 29-37+): prefers 5 GHz Wi-Fi Direct first, then 5 GHz `LocalOnlyHotspot` (API 36+ public `setChannels()`), verifies negotiated bands via `SoftApConfiguration.getChannels()` on API 31-35, and keeps offline Windows Receive working via WinRT `GattServiceProvider` + `ReverseLink`. |
 | **Security by Default** | TLS 1.3 with out-of-band certificate pinning, 6-digit SAS confirmation on first contact, DPAPI / Android Keystore protected trust state, and streaming SHA-256 verification. |
 | **Resilient Transfer Engine** | Java (Android) and Rust (Windows) interoperable wire protocol (`SHR1`), `1 MiB` frames, `16 MiB` window, `PAIRED_SMALL_BATCH` for small-file bursts, durable byte checkpoints, and fast `32 MiB` link qualification probes. |
 | **Small Footprint** | Android APK is `218 KB` (under the `30 MB` budget). Windows x64 executable is `3.39 MB` (fat LTO, stripped, under the `15 MB` budget). |
@@ -78,7 +82,7 @@ flowchart LR
 
 ## Verified Host-Loopback Benchmarks
 
-Measured on Windows host loopback with `tests/interop/run.py --full` (Android `0.15.0` / Windows `0.8.0` engine parity):
+Measured on Windows host loopback with `tests/interop/run.py --full` (identical engine code prior to the `1.0.0` version bump):
 
 | Direction | 1 GiB Incompressible Verified | 1,000-File Small Batch | Status |
 | --- | ---: | ---: | --- |
@@ -93,6 +97,21 @@ Automated verification executed for this release:
 - `cargo test --release --locked`: **20/20 passed** (0 warnings; includes `ReverseLink` byte-for-byte HMAC decoding, offline Windows `share4:` placeholder round-trip, LAN+BLE real-name peer merging, 5 GHz LAN anti-downgrade guard, explicit band radio label formatting, `share4:` API 0/29/31/35/36/37/38 parsing, AD `0x21` BLE parser, 6-byte `RadioCapabilities` + HMAC, unreachable LAN recovery trigger, WPA3/WPA2 XML profile escaping, and crash-recovery marker tests).
 - `./tools/test-engine.sh`: **Passed** (`DirectRequestTest` including API 29-38+ round-trip + full `Loopback` regression suite).
 - `python tests/interop/run.py --full`: **All passed** (IPv4/IPv6 1 GiB, 24-file batch, LZ4, durable resume, pin rejection, and 6 x 1,000-file stress tests).
+
+---
+
+## Roadmap
+
+Full details in [`ROADMAP.md`](ROADMAP.md).
+
+| Version | Focus | Status |
+| --- | --- | --- |
+| **v1.0.0** | **Core Transfer Engine Milestone** (TLS 1.3 pinned, SHA-256, offline BLE GATT + `ReverseLink`, `TempWifiGuard`) | Current |
+| **v1.1** | **UI/UX Redesign** (light `#0965E9` desktop & Android layouts, sidebar nav, unified Nearby Devices & Active Transfers) | Next |
+| **v1.2** | **Faster & Smarter Automation** (lower BLE + Wi-Fi Direct / `WlanConnect` latency, cleaner fallbacks) | Planned |
+| **v1.3** | **Usability & Trust Management** (transfer history view, trusted device pin manager, physical OEM testing) | Planned |
+| **v2.x** | **Signed Installers & Workflow Expansion** (Windows installer, Android release key, folder sync / OS shell share) | Planned |
+| **v3.0** | **Direct Local Streaming** (media streaming, live preview, local screen mirroring over the TLS 1.3 lane foundation) | Planned |
 
 ---
 
