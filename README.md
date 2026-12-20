@@ -5,16 +5,16 @@
   <p>No cloud. No account. No internet required. TLS 1.3 pinned with SHA-256 verification and durable resume.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/Android-1.1.1_(API_29--37%2B)-0965E9?style=flat-square" alt="Android 1.1.1" />
-    <img src="https://img.shields.io/badge/Windows-1.1.1_(x64)-0965E9?style=flat-square" alt="Windows 1.1.1" />
+    <img src="https://img.shields.io/badge/Android-1.2.0_(API_29--37%2B)-0965E9?style=flat-square" alt="Android 1.2.0" />
+    <img src="https://img.shields.io/badge/Windows-1.2.0_(x64)-0965E9?style=flat-square" alt="Windows 1.2.0" />
     <img src="https://img.shields.io/badge/Transport-TLS_1.3_Pinned-16A34A?style=flat-square" alt="TLS 1.3 Pinned" />
     <img src="https://img.shields.io/badge/Integrity-SHA--256-16A34A?style=flat-square" alt="SHA-256" />
   </p>
 
   <p>
-    <a href="public/releases/SHARE-Android-1.1.1.apk"><strong>Download Android APK (226 KB)</strong></a>
+    <a href="public/releases/SHARE-Android-1.2.0.apk"><strong>Download Android APK (230 KB)</strong></a>
     &nbsp;·&nbsp;
-    <a href="public/releases/SHARE-Windows-1.1.1.exe"><strong>Download Windows EXE (3.42 MB)</strong></a>
+    <a href="public/releases/SHARE-Windows-1.2.0.exe"><strong>Download Windows EXE (3.43 MB)</strong></a>
     &nbsp;·&nbsp;
     <a href="ROADMAP.md"><strong>Roadmap (v1 → v3)</strong></a>
   </p>
@@ -28,8 +28,8 @@ Direct downloads work directly from this repository even when web hosting is pau
 
 | Platform | Version | Requirement | Size | Download | SHA-256 |
 | --- | --- | --- | ---: | --- | --- |
-| **Android** | `1.1.1` (code `19`) | Android 10+ (API 29+) | `225,987 bytes` (226 KB) | [`SHARE-Android-1.1.1.apk`](public/releases/SHARE-Android-1.1.1.apk) | `839abf7902260b3149044c47a09a4c36707350215d8b88ef9583e8b6ec11b6a2` |
-| **Windows** | `1.1.1` (x64) | Windows 10 / 11 x64 | `3,415,552 bytes` (3.42 MB) | [`SHARE-Windows-1.1.1.exe`](public/releases/SHARE-Windows-1.1.1.exe) | `b68bf7acdd33202ad3e2a44f74303d88d8efb5a2e4ae4f1c7fc5824845ff3b93` |
+| **Android** | `1.2.0` (code `20`) | Android 10+ (API 29+) | `230,083 bytes` (230 KB) | [`SHARE-Android-1.2.0.apk`](public/releases/SHARE-Android-1.2.0.apk) | `15925e304e97d9a0b3eaf858b8a9be9e09623cddd8d9f6b9208971daa5a7c492` |
+| **Windows** | `1.2.0` (x64) | Windows 10 / 11 x64 | `3,427,840 bytes` (3.43 MB) | [`SHARE-Windows-1.2.0.exe`](public/releases/SHARE-Windows-1.2.0.exe) | `a6ae107b0ecd18d09d3b918b69e2b42a29621ef082583df5432a021e984adfb3` |
 
 > Only the latest release is kept in `public/releases/` and local `releases/`. Previous builds remain accessible via Git commit history.
 
@@ -37,13 +37,13 @@ Verify downloads locally:
 
 ```powershell
 # Windows PowerShell
-Get-FileHash -Algorithm SHA256 .\SHARE-Windows-1.1.1.exe
-Get-FileHash -Algorithm SHA256 .\SHARE-Android-1.1.1.apk
+Get-FileHash -Algorithm SHA256 .\SHARE-Windows-1.2.0.exe
+Get-FileHash -Algorithm SHA256 .\SHARE-Android-1.2.0.apk
 ```
 
 ```bash
 # Linux / macOS / Git Bash
-sha256sum SHARE-Android-1.1.1.apk SHARE-Windows-1.1.1.exe
+sha256sum SHARE-Android-1.2.0.apk SHARE-Windows-1.2.0.exe
 ```
 
 ---
@@ -76,25 +76,25 @@ flowchart LR
 | **Universal Android Hosting** | Public APIs only across Android 10 through 17+ (API 29-37+): prefers 5 GHz Wi-Fi Direct first, then 5 GHz `LocalOnlyHotspot` (API 36+ public `setChannels()`), verifies negotiated bands via `SoftApConfiguration.getChannels()` on API 31-35, and keeps offline Windows Receive working via WinRT `GattServiceProvider` + `ReverseLink`. |
 | **Security by Default** | TLS 1.3 with out-of-band certificate pinning, 6-digit SAS confirmation on first contact, DPAPI / Android Keystore protected trust state, and streaming SHA-256 verification. |
 | **Resilient Transfer Engine** | Java (Android) and Rust (Windows) interoperable wire protocol (`SHR1`), `1 MiB` frames, `16 MiB` window, `PAIRED_SMALL_BATCH` for small-file bursts, durable byte checkpoints, and fast `32 MiB` link qualification probes. |
-| **Small Footprint** | Android APK is `226 KB` (under the `30 MB` budget). Windows x64 executable is `3.42 MB` (fat LTO, stripped, under the `15 MB` budget). |
+| **Small Footprint** | Android APK is `230 KB` (under the `30 MB` budget). Windows x64 executable is `3.43 MB` (fat LTO, stripped, under the `15 MB` budget). |
 
 ---
 
 ## Verified Host-Loopback Benchmarks
 
-Measured on Windows host loopback with `tests/interop/run.py --full` (`1.1.1` builds, 0 locked core files modified):
+Measured on Windows host loopback with `tests/interop/run.py --full` (`1.2.0`: 256 MiB / 4 s checkpoint, 32 MiB window, 4 MiB TCP buffers):
 
 | Direction | 1 GiB Incompressible Verified | 1,000-File Small Batch | Status |
 | --- | ---: | ---: | --- |
-| Rust to Java | `419.47 MB/s` | `43.92 MB/s` | Pass (SHA-256 + resume + wrong-pin rejected) |
-| Java to Rust | `310.00 MB/s` | `55.92 MB/s` | Pass (SHA-256 + resume) |
-| Rust to Rust (IPv4) | `397.35 MB/s` | `60.35 MB/s` | Pass (SHA-256 + resume + wrong-pin rejected) |
-| Rust to Rust (IPv6) | `376.12 MB/s` | - | Pass (SHA-256 + resume + wrong-pin rejected) |
+| Rust to Java | `453.00 MB/s` | `46.35 MB/s` | Pass (SHA-256 + resume + wrong-pin rejected) |
+| Java to Rust | `421.72 MB/s` | `59.07 MB/s` | Pass (SHA-256 + resume) |
+| Rust to Rust (IPv4) | `516.10 MB/s` | `72.32 MB/s` | Pass (SHA-256 + resume + wrong-pin rejected) |
+| Rust to Rust (IPv6) | `504.49 MB/s` | - | Pass (SHA-256 + resume + wrong-pin rejected) |
 
 > **Note:** The table above records **host loopback diagnostics** (not over-the-air Wi-Fi speeds). Physical phone-to-phone and phone-to-PC throughput depends on Wi-Fi band, channel width (80 MHz vs 160 MHz), signal strength, and flash storage speed.
 
 Automated verification executed for this release:
-- `cargo test --release --locked`: **23/23 passed** (0 warnings; includes `0x80070016`/`ERROR_BAD_COMMAND` cache-error matcher, duplicate `Wi-Fi · Wi-Fi` label deduplication, golden 12-byte `LinkTelemetry` + `subnet_hash`, all 7 Route Scoreboard scenarios, `ReverseLink` HMAC, offline Windows `share4:` placeholder, LAN+BLE real-name peer merging, 5 GHz LAN anti-downgrade guard, explicit band labels, `share4:` API 0-38+, AD `0x21` BLE parser, and crash-recovery marker tests).
+- `cargo test --release --locked`: **25/25 passed** (0 warnings; includes `LinkCeiling` estimates & bottleneck labels, dual Send/Receive progress parsing, `0x80070016`/`ERROR_BAD_COMMAND` recovery matcher, duplicate `Wi-Fi · Wi-Fi` label dedup, golden 12-byte `LinkTelemetry` + `subnet_hash`, all 7 Route Scoreboard scenarios, `ReverseLink` HMAC, offline Windows `share4:` placeholder, and crash-recovery marker tests).
 - `./tools/test-engine.sh`: **Passed** (`RoutePlannerTest` golden 12-byte `LinkTelemetry` + all 7 scenarios + `DirectRequestTest` + full `Loopback` regression suite).
 - `python tests/interop/run.py --full`: **All passed** (IPv4/IPv6 1 GiB, 24-file batch, LZ4, durable resume, pin rejection, and 6 x 1,000-file stress tests).
 
