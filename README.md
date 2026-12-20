@@ -5,16 +5,16 @@
   <p>No cloud. No account. No internet required. TLS 1.3 pinned with SHA-256 verification and durable resume.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/Android-1.2.1_(API_29--37%2B)-0965E9?style=flat-square" alt="Android 1.2.1" />
-    <img src="https://img.shields.io/badge/Windows-1.2.1_(x64)-0965E9?style=flat-square" alt="Windows 1.2.1" />
+    <img src="https://img.shields.io/badge/Android-1.2.2_(API_29--37%2B)-0965E9?style=flat-square" alt="Android 1.2.2" />
+    <img src="https://img.shields.io/badge/Windows-1.2.2_(x64)-0965E9?style=flat-square" alt="Windows 1.2.2" />
     <img src="https://img.shields.io/badge/Transport-TLS_1.3_Pinned-16A34A?style=flat-square" alt="TLS 1.3 Pinned" />
     <img src="https://img.shields.io/badge/Integrity-SHA--256-16A34A?style=flat-square" alt="SHA-256" />
   </p>
 
   <p>
-    <a href="public/releases/SHARE-Android-1.2.1.apk"><strong>Download Android APK (230 KB)</strong></a>
+    <a href="public/releases/SHARE-Android-1.2.2.apk"><strong>Download Android APK (230 KB)</strong></a>
     &nbsp;·&nbsp;
-    <a href="public/releases/SHARE-Windows-1.2.1.exe"><strong>Download Windows EXE (3.43 MB)</strong></a>
+    <a href="public/releases/SHARE-Windows-1.2.2.exe"><strong>Download Windows EXE (3.43 MB)</strong></a>
     &nbsp;·&nbsp;
     <a href="ROADMAP.md"><strong>Roadmap (v1 → v3)</strong></a>
   </p>
@@ -28,8 +28,8 @@ Direct downloads work directly from this repository even when web hosting is pau
 
 | Platform | Version | Requirement | Size | Download | SHA-256 |
 | --- | --- | --- | ---: | --- | --- |
-| **Android** | `1.2.1` (code `21`) | Android 10+ (API 29+) | `230,083 bytes` (230 KB) | [`SHARE-Android-1.2.1.apk`](public/releases/SHARE-Android-1.2.1.apk) | `9b0998c2a570a2197911baffc0a1dadfc9399132de602a69812fe0d0a4e31306` |
-| **Windows** | `1.2.1` (x64) | Windows 10 / 11 x64 | `3,432,960 bytes` (3.43 MB) | [`SHARE-Windows-1.2.1.exe`](public/releases/SHARE-Windows-1.2.1.exe) | `8b7cb9144d30fc3689c131c7a821c71d2a81218b2cb5f393a4d56c37994c6d28` |
+| **Android** | `1.2.2` (code `22`) | Android 10+ (API 29+) | `230,083 bytes` (230 KB) | [`SHARE-Android-1.2.2.apk`](public/releases/SHARE-Android-1.2.2.apk) | `6c4c6e565cfa63b239a812b6e0a0d5ba222c3814d00c61c46237b47cd3a73f2c` |
+| **Windows** | `1.2.2` (x64) | Windows 10 / 11 x64 | `3,432,960 bytes` (3.43 MB) | [`SHARE-Windows-1.2.2.exe`](public/releases/SHARE-Windows-1.2.2.exe) | `d4fb93443ad365366c8974d7ee3b5afb7c409f23a286a9637bbd4a53549001ed` |
 
 > Only the latest release is kept in `public/releases/` and local `releases/`. Previous builds remain accessible via Git commit history.
 
@@ -37,13 +37,13 @@ Verify downloads locally:
 
 ```powershell
 # Windows PowerShell
-Get-FileHash -Algorithm SHA256 .\SHARE-Windows-1.2.1.exe
-Get-FileHash -Algorithm SHA256 .\SHARE-Android-1.2.1.apk
+Get-FileHash -Algorithm SHA256 .\SHARE-Windows-1.2.2.exe
+Get-FileHash -Algorithm SHA256 .\SHARE-Android-1.2.2.apk
 ```
 
 ```bash
 # Linux / macOS / Git Bash
-sha256sum SHARE-Android-1.2.1.apk SHARE-Windows-1.2.1.exe
+sha256sum SHARE-Android-1.2.2.apk SHARE-Windows-1.2.2.exe
 ```
 
 ---
@@ -82,14 +82,14 @@ flowchart LR
 
 ## Verified Host-Loopback Benchmarks
 
-Measured on Windows host loopback with `tests/interop/run.py --full` (`1.2.1`: 256 MiB / 4 s checkpoint, 32 MiB window, 4 MiB TCP buffers):
+Measured on Windows host loopback with `tests/interop/run.py --full` (`1.2.2`: 256 MiB / 4 s checkpoint, 32 MiB window, 4 MiB TCP buffers):
 
 | Direction | 1 GiB Incompressible Verified | 1,000-File Small Batch | Status |
 | --- | ---: | ---: | --- |
-| Rust to Java | `436.89 MB/s` | `45.84 MB/s` | Pass (SHA-256 + resume + wrong-pin rejected) |
-| Java to Rust | `411.74 MB/s` | `57.86 MB/s` | Pass (SHA-256 + resume) |
-| Rust to Rust (IPv4) | `456.53 MB/s` | `71.70 MB/s` | Pass (SHA-256 + resume + wrong-pin rejected) |
-| Rust to Rust (IPv6) | `491.97 MB/s` | - | Pass (SHA-256 + resume + wrong-pin rejected) |
+| Rust to Java | `429.07 MB/s` | `44.86 MB/s` | Pass (SHA-256 + resume + wrong-pin rejected) |
+| Java to Rust | `422.15 MB/s` | `57.46 MB/s` | Pass (SHA-256 + resume) |
+| Rust to Rust (IPv4) | `486.32 MB/s` | `72.00 MB/s` | Pass (SHA-256 + resume + wrong-pin rejected) |
+| Rust to Rust (IPv6) | `490.62 MB/s` | - | Pass (SHA-256 + resume + wrong-pin rejected) |
 
 > **Note:** The table above records **host loopback diagnostics** (not over-the-air Wi-Fi speeds). Physical phone-to-phone and phone-to-PC throughput depends on Wi-Fi band, channel width (80 MHz vs 160 MHz), signal strength, and flash storage speed.
 
